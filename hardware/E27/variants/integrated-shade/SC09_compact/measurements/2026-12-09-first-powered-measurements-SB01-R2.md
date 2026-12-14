@@ -469,3 +469,23 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Evidence provenance:** `6778.jpg` exists as conversation-uploaded photographic evidence and is **not committed to GitHub**.
 
+## 22. Load C — revised shutdown cursor positions (2026-12-14)
+
+**Source:** operator-supplied photo `6779.jpg`. Continuation of output shutdown transient for SC09-SB01-R2 with **load C = 470 Ω nominal**, following Sections 21 and 20. The Hantek DSO2C10 screen shows **CH1 DC coupling**, **10 V/div**, **100 ms/div**, **STOP**.
+
+| Screen cursor field | Displayed |
+| --- | ---: |
+| AX | **118 ms** |
+| BX | **−232 ms** |
+| BX−AX | **−350 ms** (absolute selected interval **350 ms**) |
+| 1/dX | **2.857 Hz** (inverse cursor spacing only; not ripple frequency) |
+| AY | **64 V** |
+| BY | **0.000 V** |
+| BY−AY | **−64 V** |
+
+**Interpretation:** screenshot shows the output rapidly decreasing from the ~62 V loaded operating region to near-zero differential output and remaining there over the rest of the capture. The **350 ms** value is the cursor separation, **not an accurately selected 90–10% fall time**: one X cursor is near the onset of the decline, while the other is on the long near-zero tail rather than at the **~6.2 V (10%)** crossing. The fall appears to occupy substantially less than the full 350 ms interval. Accept this as a qualitative power-down record and a reproducible cursor-spacing observation, but **do not claim a precise discharge time or touch-safe output, let alone safe internal capacitor voltages** from this single photograph.
+
+**Next measurements:** the planned sequence moves to accurate 10–90% startup rise-time capture, several-cycle 100 Hz period determination, high-frequency output ripple investigation and slow stability monitoring. Thermal camera and actual LED panel tests are postponed.
+
+**Evidence provenance:** `6779.jpg` exists in the chat's uploaded evidence, not committed as a GitHub binary.
+
