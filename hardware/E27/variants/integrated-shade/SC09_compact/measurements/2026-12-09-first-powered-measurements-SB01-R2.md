@@ -60,7 +60,7 @@ The UT81B was used as the available oscilloscope/DMM. The actual probe topology,
 ## 5. Missing measurements / next documented tests
 
 1. Measure **actual isolated load-network DC resistance** for A, B and C, and record resistor tolerances and the wiring configuration, with supply disconnected and discharge verified.
-2. Complete matched input **U_AC, I_AC RMS, real input P, apparent power and power factor** measurements with a suitable instrument for each *identified load*, including the actual line voltage used in these trials. A preliminary **8.6 W then 8.5 W** input-power observation (2026-12-14) exists but **its load selection and timing are unconfirmed**; see Section 9.
+2. Complete matched input **U_AC, I_AC RMS, real input P, apparent power and power factor** measurements with a suitable instrument for each *identified load*, including the actual line voltage used in these trials. A preliminary **8.6 W then 8.5 W** input-power observation (2026-12-14) is now attributed to **load A by the operator's follow-up confirmation**; timing and synchronized output reading remain unconfirmed; see Section 9.
 3. Repeat loaded output voltage ripple **Vpp / frequency** for **B and C** using a suitable differential or genuinely isolated measurement path; load **A** was measured on 2026-12-14 (Section 8). Capture a start-up waveform and check any long-period oscillation.
 4. Measure temperature rise of **U1, T1, legacy L1 (100 Ω damper), RF1, C6**, and the external 470 Ω load after a defined warm-up time.
 5. Under a separately reviewed procedure, characterize open-load voltage/time behavior, OVP and automatic restart if present. No destructive fault injection is part of this first measurement record.
@@ -146,23 +146,24 @@ The DC-coupled Pk-Pk (**3.6 V**) and the AC-coupled values (**3.06–3.08 V**) c
 
 **Instrument:** UNI-T **UT230B-EU** plug-in power meter (manufacturer product specifications: https://meters.uni-trend.com/product/ut230b-eu/). **Evidence:** user-supplied photograph `6746.jpg` shows the upper display labeled `Power` with **8.6 W** (and energy `0.000 kWh`, a short-record / display-resolution reading, not an efficiency measurement).
 
-The operator additionally reported that the wattmeter **later displayed 8.5 W** while the circuit remained running. The elapsed time, simultaneous oscilloscope or DMM reading, exact **load selection (A or B)** at the time, ambient temperature and AC line voltage were **not supplied** in that message. The 8.5 W follow-up is **verbal operator evidence**, not visible in photo `6746.jpg`. Record this as **input active-power observation only**, not a certified efficiency result.
+The operator additionally reported that the wattmeter **later displayed 8.5 W** while the circuit remained running. The elapsed time, simultaneous oscilloscope or DMM reading, ambient temperature and AC line voltage were **not supplied** in that message. The operator **subsequently confirmed that the wattmeter readings were taken with load A** (470 Ω in parallel with 4.7 kΩ); this clarification is operator testimony, not separately visible in the original wattmeter photograph. The 8.5 W follow-up is **verbal operator evidence**, not visible in photo `6746.jpg`. Record this as **input active-power observation only**, not a certified efficiency result.
 
 | Observation | Value | Evidence |
 | --- | ---: | --- |
 | Displayed input active power, photo | **8.6 W** | UT230B-EU photo `6746.jpg` |
 | Later input active-power reading | **8.5 W** | Operator statement in conversation |
 | Difference | **-0.1 W (~-1.16% of 8.6 W)** | Arithmetic only |
-| Test load / time elapsed / line voltage / PF | **Not confirmed** | Further log required |
+| Test load | **A: 470 Ω || 4.7 kΩ, nominal 427.2727 Ω** | Operator follow-up confirmation |
+| Time elapsed / line voltage / PF | **Not confirmed** | Further log required |
 
 The product sheet states a nominal **1–3680 W power range and ±1% power accuracy** for the UT230B-EU; this headline specification does not eliminate display rounding, waveform and setup uncertainty. A one-digit change at the **0.1 W display resolution** should not be attributed conclusively to heating. The apparent decline could also involve line variation, displayed rounding or normal instrument variation.
 
-**Conditional efficiency illustrations only (NOT measured synchronized efficiency):**
+**Conditional efficiency estimates for CONFIRMED LOAD A (NOT measured synchronized efficiency):**
 
-- **If load A:** use the separate 2026-12-14 DSO2C10 **56.31 V full RMS** and nominal **427.2727 Ω** to estimate **7.421 W** load output, yielding **86.3% at 8.6 W** or **87.3% at 8.5 W** as non-simultaneous illustrative ratios.
-- **If load B:** the *earlier* 2026-12-09 **59.0 V DC** and nominal **448.9016 Ω** imply about **7.755 W**, giving **90.2% at 8.6 W** or **91.2% at 8.5 W**, but the earlier voltage reading is not contemporaneous and does not establish current-session output power.
+- **Confirmed load A:** use the separate 2026-12-14 DSO2C10 **56.31 V full RMS** and nominal **427.2727 Ω** to estimate **7.421 W** load output, yielding **86.3% at 8.6 W** or **87.3% at 8.5 W** as non-simultaneous illustrative ratios. The input and output readings were not verified simultaneous. 
+- No efficiency claim is made for **load B or C** from this wattmeter photograph.
 - **Do not adopt either efficiency as a tested result** without identifying the load and measuring accurate input real power and output RMS voltage during the same stable operating condition.
 
-**Next evidence needed:** identify which load was connected for the UT230B-EU reading; record live input AC voltage, current RMS, power factor and real power using the meter's `MODEL` key, together with a corresponding output reading; repeat for A, B and C as appropriate. All input wiring and the non-isolated output remain under the already documented laboratory test setup restrictions.
+**Next evidence needed:** record input AC voltage, current RMS, power factor and real power using the meter's `MODEL` key, together with a **simultaneous** output reading for confirmed load A; then repeat for B and C as appropriate. All input wiring and the non-isolated output remain under the already documented laboratory test setup restrictions.
 
 **Media provenance:** `6746.jpg` is a conversation attachment, **not committed to GitHub**.
