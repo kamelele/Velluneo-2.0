@@ -422,3 +422,25 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Evidence provenance:** source photo `6776.jpg` was posted in the project conversation; binary photo not committed to GitHub.
 
+## 20. Load C — two-axis cursor startup observation (2026-12-14)
+
+**Source:** Hantek DSO2C10 photograph `6777.jpg`, owner-supplied follow-up to the loaded C startup trace in Sections 18–19. The test condition remained the **470 Ω nominal load C** and differential output measurement path as previously documented. Scope display: **STOP**, **100 ms/div**, **10 V/div**, **CH1 DC coupling**.
+
+| Cursor value shown | Display |
+| --- | ---: |
+| AX | **10 ms** |
+| BX | **−356 ms** |
+| Instrument displayed cursor interval | **366 ms** |
+| Reciprocal interval (1/dX) | **2.732 Hz** |
+| AY | **63.2 V** |
+| BY | **0.000 V** |
+| BY−AY | **−63.2 V** |
+
+**Interpretation:** the scope shows a **366 ms magnitude of the selected time-cursor separation** across the initial rise and into the approximately settled plateau. The axis sign convention on the instrument's separate AX/BX fields should not be used to infer actual negative startup time; report the instrument's displayed interval magnitude. The zero-voltage cursor and ~63.2 V manually chosen upper cursor **do not** mark the waveform's standardized 10% and 90% crossings. Therefore **366 ms is not a measured 10–90% rise time, and not a mains-energization-to-output delay**. This interval may include an initial pre-rise section and a section of the plateau; timing depends on where the operator placed the cursor lines.
+
+**Qualitative observation:** voltage rises from near zero and approaches the ~62 V operating level without a clearly visible large overshoot or a second startup attempt in the captured roughly one-second window. Some periodic ripple is visible on the final plateau. Detailed 10–90% rise-time, inrush timing, fast overshoot and all protection behavior remain unverified.
+
+**Status:** acceptable as an initial documented startup screenshot for the prototype's bench-test stage, not as a compliance or stability qualification.
+
+**Evidence provenance:** `6777.jpg` exists in the project conversation; binary file not committed to GitHub.
+
