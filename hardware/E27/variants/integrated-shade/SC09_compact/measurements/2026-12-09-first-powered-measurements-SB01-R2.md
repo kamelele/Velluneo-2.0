@@ -606,3 +606,15 @@ The on-screen automatic frequency **82.78 kHz is not accepted as a switching-fre
 
 **Provenance:** `6786.jpg` is conversation photo evidence; binary is not uploaded to GitHub.
 
+## 28. Load C — short-duration brownout watchdog (falling 45 V) (2026-12-14)
+
+**Source:** operator chat responses on attempted scope trigger-based detection of loaded-output dropouts. The SC09-SB01-R2 supply retained **load C = nominal 470 Ω**, with the previously connected high-voltage differential probe to output J2.
+
+**Requested trigger conditions:** DSO2C10 CH1 DC, 10 V/div, approximately 10 ms/div, Edge, **falling**, **45 V trigger level**, SINGLE SEQ. When monitored by the operator the scope reportedly **remained armed without producing a triggered waveform**; the operator subsequently confirmed that the procedure **"works"**, allowing progression to the next test. **The exact duration of the ARMED interval and all settings were not independently verified from a screen photo**, so a full 60-second test must not be certified from the statement alone.
+
+**Interpretation:** No large differential output fall crossing the user-set **45 V descending trigger threshold** was observed by the oscilloscope while it was awaiting the specified trigger, **assuming the scope was correctly armed and trigger settings remained as described**. This is a useful *qualitative non-event observation* only: it does not rule out smaller dips, intervals before or after monitoring, missed high-frequency events or setup errors. No waveform or time-stamped event log was recorded.
+
+**Next study:** determine the ~100 Hz output ripple frequency using **manual time cursors spanning several successive periods** on a clear AC-coupled trace. The earlier automatic-frequency indications of ~110 Hz on B/C and ~100 Hz on A require verification. Suggested setup: remain on same load, CH1 AC, ~1 V/div, 5 ms/div, bandwidth limit ON, time cursors across e.g. four peaks, convert measured interval to frequency. Keep test load and high-voltage differential probe arrangement unchanged.
+
+**Evidence provenance:** operator confirmation is within the conversation only; no new oscilloscope photo was supplied for this specific 45-V armed condition.
+
