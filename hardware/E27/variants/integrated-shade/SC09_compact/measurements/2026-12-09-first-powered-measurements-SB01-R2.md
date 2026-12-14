@@ -647,3 +647,26 @@ The corrected manual-period evidence supersedes interpreting automatic ~110 Hz f
 **Status:** load C ~100 Hz ripple periodicity is verified to first-prototype bench-test level. Still pending: thermography, actual LED panel, comprehensive no-load and safety/EMC assessment. All recorded electrical findings remain preliminary.
 **Evidence provenance:** photo `6787.jpg` exists in the conversation but is not uploaded as a binary file to GitHub.
 
+## 30. Load C — direct output DC current (2026-12-14)
+
+**Source:** user-submitted photograph `6788.jpg`, showing a UNI-T **UT61E+** digital multimeter displaying **0.132 A** and the **DC** indicator. The user had just been asked for a direct, in-series output current reading of the SC09-SB01-R2 at **load C = nominal 470 Ω / 20 W**, and the subsequent photo is provisionally associated with this test condition. The photo does **not** show the multimeter lead jacks or actual test connections, so correct series insertion and meter burden/accuracy are not independently verifiable.
+
+| Quantity | Value | Evidence / method |
+| --- | ---: | --- |
+| Displayed current | **0.132 A DC (132 mA)** | UT61E+ `6788.jpg` |
+| Previously measured output average voltage | **61.89 V DC** | Separate Hantek DSO2C10 photograph `6768.jpg`; not measured simultaneously |
+| Current estimated from nominal load | **131.68 mA** | 61.89 V ÷ 470 Ω |
+| Difference measured vs nominal current estimate | **0.24%** | Derived |
+| Output power estimated by cross-sample U×I | **8.169 W** | 61.89 V × 0.132 A; **not synchronous** |
+| Earlier input active power for load C | **9.3 W** | UNI-T UT230B-EU photo `6770.jpg`; not synchronous |
+| Indicative conversion ratio | **87.8%** | Estimated Pout / earlier Pin |
+| Effective resistor value if U and I were simultaneous | **468.86 Ω** | Diagnostic only; **do not claim a measured resistance** |
+
+**Interpretation:** Measured DC current **132 mA** agrees closely with the design current (~133.4 mA nominal) and with the **131.68 mA** expectation from the previously observed output voltage and the nominal **470 Ω** resistance. Relative to the nominal 470 Ω calculation the difference is about **0.24%**, but instrumental resolution, load tolerance, meter burden voltage, and the lack of simultaneous voltage/current capture prevent an uncertainty-qualified result.
+
+The resulting **8.17 W output** and **~87.8% indicative conversion ratio** are estimates, not simultaneously verified efficiency measurements. The earlier **61.89 V RMS** reading was taken without independently verified identical meter loading; after inserting an ammeter in series, obtain a fresh output voltage reading at the same operating point and an input-power reading for a more defensible efficiency value.
+
+**Safety/connection scope:** This is a mains-referenced non-isolated LED driver. The displayed current reading alone cannot verify correct wiring; the ammeter must be in series only, never shunting output J2 terminals, and the measurement fixture must remain guarded and de-energized for reconnection.
+
+**Evidence provenance:** photo `6788.jpg` was supplied in the conversation but the binary is **not committed to GitHub**.
+
