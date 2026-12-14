@@ -734,3 +734,37 @@ With 5 ms/div and ~10 horizontal divisions, the view covers approximately **50 m
 
 **Evidence provenance:** photo `6795.jpg` exists in the conversation but the binary is not uploaded to the GitHub repo.
 
+## 33. Load B — direct ammeter display and potential branch-only measurement (2026-12-14)
+
+**Source evidence:** Six user-uploaded photographs in conversation, `6797.jpg` (Hantek output voltage), `6796.jpg` (UNI-T UT61E+ DC current), `6798.jpg` (UNI-T UT230B-EU input active power), `6799.jpg` (PF), `6800.jpg` (input voltage), and `6801.jpg` (input current). The operator was conducting follow-up **load B: nominal 470 Ω in parallel with 10 kΩ** and had been asked to connect the DC ammeter **in series with the entire external load before the parallel branch**. The instrument face photos **do not show the actual series-current insertion point** or confirm resistor branch continuity. The readings are from one operator-submitted photo group, not synchronized high-accuracy instrumentation.
+
+| Parameter | Displayed result |
+| --- | ---: |
+| Hantek CH1 output Avg | **58.84 V DC** |
+| Hantek CH1 output RMS | **58.86 V** |
+| Hantek CH1 min/max | **57.2 / 60.8 V** |
+| Hantek CH1 displayed Pk-Pk (DC-coupled) | **3.6 Vpp** |
+| Hantek CH1 settings | DC coupling, **10 V/div**, **5 ms/div**, 50.00 kSa/s, 4 kpt, AUTO; differential probe setup from preceding sessions assumed unchanged |
+| UNI-T UT61E+ DC current display | **0.125 A (125 mA)** |
+| UNI-T UT230B-EU input real power | **8.9 W** |
+| Input power factor | **0.89** |
+| Input RMS voltage | **238.0 V AC** |
+| Input RMS current | **0.042 A (42 mA)** |
+
+### Key wiring ambiguity — do not claim a measured 125 mA total output current
+
+At the photographed average voltage **58.84 V**, Ohm's law for the **nominal individual resistor branches** predicts:
+
+- Current through **470 Ω only**: **125.19 mA**.
+- Current through **10 kΩ only**: **5.88 mA**.
+- **Total current** if both parallel legs are connected: **131.08 mA**, corresponding to nominal **448.90 Ω** equivalent resistance.
+- The UT61E+ reads **125 mA**, almost exactly the **470 Ω branch-only** predicted **125.19 mA**. This strongly suggests one possibility: the ammeter was placed **within the 470 Ω leg**, rather than in the common lead ahead of both resistor legs. An alternative is that the **10 kΩ branch was disconnected/not participating** or the meter reading is otherwise incorrect. **These possibilities cannot be distinguished without inspecting/confirming the real physical wiring with the system de-energized.**
+
+**Efficiency is therefore unresolved for this photo group.** If the displayed 125 mA were the correctly measured **total** output current, a naive Pout=58.84 V×0.125 A gives **7.355 W** and efficiency **82.6%**, **but** this may ignore the unmeasured 10-kΩ leg and must **not** be reported as a confirmed actual load-B efficiency. **Conditional on both nominal resistors actually being in parallel and their values being accurate**, the resistive power can instead be estimated from **Vout RMS²/R_eq = (58.86 V)²/448.90 Ω = 7.718 W**, giving **86.7% indicative efficiency** versus 8.9 W. This latter figure is **model-derived, not a confirmed total-current measurement**; actual resistance and uncertainty still matter. The earlier preliminary B ratio 87.9% is likewise not a direct instrument-grade efficiency measurement.
+
+Input crosscheck from rounded values: **238.0 V × 0.042 A × 0.89 = 8.896 W**, consistent with the displayed **8.9 W**.
+
+**Next step:** Keep the circuit de-energized and confirm the UT61E+ current connection is in the **common output current lead ahead of both 470 Ω and 10 kΩ branches** (not in just the 470 Ω leg), verify both resistors actually participate, and record a photograph of the full terminal wiring. Only then repeat the total-output-current and full-period voltage/power readings as needed. Do not reconnect instruments or loads while powered; this is a mains-referenced non-isolated SC09 driver.
+
+**Evidence provenance:** Six images supplied in conversation; binary photo files are not included in this repository report.
+
