@@ -700,3 +700,37 @@ The resulting **8.17 W output** and **~87.8% indicative conversion ratio** are e
 
 **Evidence:** The photos `6789.jpg`–`6794.jpg` are accessible in the project conversation; their binary contents were not committed to this GitHub report.
 
+## 32. Load C — revised multi-cycle output mean and efficiency estimate (2026-12-14)
+
+**Source:** user-provided Hantek DSO2C10 screen photograph `6795.jpg`, recorded directly after the same-session power input/output readings in Section 31. SC09-SB01-R2, **load C = 470 Ω nominal**, with previously connected Hantek HT8050 differential probe physical 1/50 attenuation and scope CH1 probe compensation 50X, presumed unchanged and not independently verified from this photo. The in-series output ammeter and input wattmeter readings were provided **immediately before**, not proven perfectly synchronous with this revised voltage acquisition.
+
+| Scope setting or readout | Value on user photograph |
+| --- | ---: |
+| CH1 coupling | **DC** |
+| Vertical scale | **25 V/div** |
+| Timebase | **5 ms/div** |
+| Sampling / record | **50.00 kSa/s**, 4 kpt |
+| Acquisition | **AUTO** |
+| Output voltage Avg (multiple ~100 Hz periods) | **61.41 V** |
+| Output voltage RMS | **61.42 V** |
+| Displayed Vmin / Vmax | **59 V / 64 V** |
+| Displayed Pk-Pk | **5 V** |
+
+With 5 ms/div and ~10 horizontal divisions, the view covers approximately **50 ms** = **five mains-related ~100 Hz ripple cycles**, giving a more representative DC mean than the **200 µs/div ~2 ms** local-average reading **60.32 V** in Section 31.
+
+**Supplementary preceding instrument readings**, assumed reasonably unchanged over this short time interval: UNI-T UT61E+ **Iout = 0.131 A DC**; UNI-T UT230B-EU **Pin = 9.2 W active**, **Vin = 238.5 V RMS**, **Iin = 0.043 A RMS**, **PF = 0.89** (Section 31).
+
+### Revised estimated efficiency
+
+- **Pout ≈ Uout(avg) × Iout(avg) = 61.41 V × 0.131 A = 8.04471 W ≈ 8.04 W**.
+- **η ≈ Pout / Pin = 87.44% ≈ 87.4%**, still preliminary because the input power and DC current were measured in the preceding moment and the instruments were not synchronized.
+- **Pin−Pout ≈ 1.16 W**, an indicative electronics-plus-measurement discrepancy.
+- **R inferred from separate voltage/current averages ≈ 468.78 Ω**, consistent with the **470 Ω nominal** resistor and its tolerance.
+- Independent resistor-model power crosscheck using the nominal resistance and DSO RMS voltage: **P ≈ (61.42 V)^2 / 470 Ω = 8.03 W**; this comparison does not account for actual resistor tolerance, meter burden or its thermal drift.
+
+**Important Pk-Pk qualification:** on the **25 V/div** vertical scale, the 5 V span is a fraction of one division and can be affected by fast spikes, noise and the meter's peak-finding algorithm. It is not a robust replacement for earlier **AC-coupled, finer-scale 3.2–3.5 Vpp** 100 Hz ripple captures; to characterize that ripple precisely, use **CH1 AC, ~0.5–1 V/div, 5 ms/div** and retain same HT8050 differential measurement path.
+
+**Interpretive conclusion:** approximately **8 W / 131 mA** delivered to nominal load C at about **61.4 V DC**, with **~87.4% preliminary power-conversion efficiency** under the measured 238.5 V mains condition. This is a credible initial performance result but is **not a traceable efficiency certification**. A fully synchronized power measurement over full ripple cycles would be required for a high-precision value.
+
+**Evidence provenance:** photo `6795.jpg` exists in the conversation but the binary is not uploaded to the GitHub repo.
+
