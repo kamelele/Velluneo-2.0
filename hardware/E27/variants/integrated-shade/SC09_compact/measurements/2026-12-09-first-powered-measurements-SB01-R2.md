@@ -258,3 +258,25 @@ The DSO capture shows CH1 DC coupling, **5 ms/div**, **10 V/div**, and enabled c
 The displayed DC-coupled Pk-Pk (**3.6 V**) happens to equal the **A** ten-minute DC-coupled Pk-Pk result, but **a separate AC-coupled capture of load B**, including frequency and ripple Pk-Pk, remains pending. Automated `Freq = *****` on the largely DC waveform is not treated as a measured frequency. **Input power, PF, actual loaded resistance, and thermal condition were not provided for this load B screenshot.** No tested efficiency is calculated.
 
 **Media provenance:** `6761.jpg` is a photograph uploaded in this project conversation; binary photo not committed to GitHub.
+
+## 14. Load B — AC-coupled ripple capture (2026-12-14)
+
+**Source:** Hantek DSO2C10 photograph `6763.jpg`, owner-supplied. **Load:** B = 470 Ω in parallel with 10 kΩ, nominal **448.9016 Ω**. The previously reported Hantek HT8050 physical 1/50 attenuation and DSO channel 50X probe setting are assumed maintained; their simultaneous state is not independently visible in this screen capture.
+
+| Displayed item | Recorded value |
+| --- | ---: |
+| CH1 coupling | **AC** |
+| CH1 vertical scale shown | **500 mV/div** |
+| Horizontal scale | **2 ms/div** |
+| AC-coupled peak-to-peak ripple | **3.14 Vpp** |
+| Automatic frequency display (photo reading) | **approximately 109.65 Hz** |
+| Trigger status | **TD** (triggered) |
+| Sample rate / depth | **125.00 kSa/s**, **4 kpt** |
+
+**Comparison:** load A AC ripple captures were **3.06 Vpp** and **3.08 Vpp**, approximately **99.44 Hz** and **99.84 Hz** (Section 8). Load B ripple amplitude **3.14 Vpp** is approximately **0.07 Vpp** above their mean (~3.07 Vpp). At **448.9016 Ω nominal**, this corresponds to approximately **7.00 mApp** resistive-load ripple, estimated by U/R, not directly measured LED current ripple.
+
+**Frequency limitation:** the automatically displayed frequency value in `6763.jpg` appears to read **approximately 109.65 Hz**, above the expected **100 Hz** mains-double-frequency modulation. The wave shape has switching/noise spikes and the automatic frequency algorithm may be perturbed; **repeat the frequency measurement**, preferably with waveform cursors or a saved acquisition, before concluding the fundamental ripple frequency differs from 100 Hz. The trace visually spans roughly 10 ms cycles. Do not silently substitute 100 Hz for the displayed number.
+
+**Not yet logged:** load B input power, PF, long-term temperature stabilization, a repeated AC ripple capture, and the same Hantek dataset for load C.
+
+**Media provenance:** `6763.jpg` is part of the chat measurement evidence; the binary photo is **not committed to GitHub**.
