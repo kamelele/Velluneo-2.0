@@ -280,3 +280,28 @@ The displayed DC-coupled Pk-Pk (**3.6 V**) happens to equal the **A** ten-minute
 **Not yet logged:** load B input power, PF, long-term temperature stabilization, a repeated AC ripple capture, and the same Hantek dataset for load C.
 
 **Media provenance:** `6763.jpg` is part of the chat measurement evidence; the binary photo is **not committed to GitHub**.
+
+## 15. Load B — one-minute input power-meter readings (2026-12-14)
+
+**Operator-reported timing:** approximately **1 minute** after energizing the SC09-SB01-R2 with **load B = 470 Ω in parallel with 10 kΩ**, nominal **448.9016 Ω**. Four photographs of **UNI-T UT230B-EU** power meter readings were supplied in the conversation. These photographs are sequential screen observations rather than a synchronized multi-instrument recording.
+
+| Parameter | Input meter reading | Evidence |
+| --- | ---: | --- |
+| Input active power | **8.9 W** | `6764.jpg` |
+| Input power factor | **0.89** | `6765.jpg` |
+| Input RMS voltage | **239.2 V AC** | `6766.jpg` |
+| Input RMS current | **0.042 A** (42 mA) | `6767.jpg` |
+| Apparent power (calculated U×I) | **10.0464 VA** | Derived from rounded readings |
+| Input active power cross-check (U×I×PF) | **8.9413 W** | Derived from rounded readings |
+
+The product of rounded U, I and PF agrees with the separate real-power reading **8.9 W** to within approximately **0.04 W**. This checks internal plausibility but not independent calibration, input waveform quality or true timing simultaneity.
+
+### Conditional input/output ratio for load B
+
+The separate DSO2C10 reading from approximately one minute after switch-on for B (Section 13) was **59.25 V total RMS**. At the nominal equivalent resistance **448.9016 Ω**, inferred load power was **7.820 W**. Combining it with the photographed input power of **8.9 W** gives an **indicative efficiency ratio of approximately 87.9%** (7.820/8.9). **It is not a traceable simultaneous efficiency measurement**: meter screens were photographed separately, the exact resistor values are not measured, and instrument uncertainty has not been propagated.
+
+The B ripple capture (Section 14) showed **3.14 Vpp AC-coupled**; this should not be confused with the output DC mean or RMS used to calculate power.
+
+**Still open for B:** repeat measurements after warm-up if required, precise frequency assessment of the ripple, calibrated or near-synchronous power measurements, actual load resistance, ambient and component temperatures. Then collect C data with the same format.
+
+**Media provenance:** `6764.jpg`, `6765.jpg`, `6766.jpg`, `6767.jpg` are owner-supplied conversation photos and are **not committed to GitHub**.
