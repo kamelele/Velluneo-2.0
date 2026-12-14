@@ -238,3 +238,23 @@ The DSO capture shows CH1 DC coupling, **5 ms/div**, **10 V/div**, and enabled c
 **Next work:** preserve data and move to equivalent DC / AC ripple and input measurements for load B and subsequently C, with all load reconfiguration performed after disconnecting and checking output capacitor discharge. A prolonged thermal qualification requires a temperature measurement method and heat-safe resistor mounting.
 
 **Media provenance:** original uploaded `6756.jpg`, `6757.jpg`, `6758.jpg`, `6759.jpg`, `6760.jpg` remain conversation evidence; photo files are **not committed to GitHub**.
+
+## 13. Load B — one-minute DC oscilloscope observation (2026-12-14)
+
+**Operator-reported timing:** approximately **1 minute** after switch-on with **load B = 470 Ω in parallel with 10 kΩ** (nominal **448.90162 Ω**). The photo `6761.jpg` shows the Hantek DSO2C10 screen with CH1 DC coupling, **5 ms/div** and **10 V/div**. The previously confirmed HT8050 differential probe physical 1/50 and CH1 50X attenuation settings were presumed unchanged, but not separately reverified from this screenshot.
+
+| Displayed / calculated parameter | Result | Basis |
+| --- | ---: | --- |
+| Output voltage Avg | **59.25 V** | DSO display `6761.jpg` |
+| Output voltage total RMS | **59.25 V** | DSO display |
+| Output voltage Vmin | **57.6 V** | DSO display |
+| Output voltage Vmax | **61.2 V** | DSO display |
+| Output Pk-Pk, DC coupled | **3.6 V** | DSO display |
+| Output mean current estimate | **131.99 mA** | 59.25 V / nominal load resistance |
+| Output real power estimate | **7.820 W** | (59.25 V RMS)^2 / nominal load resistance |
+
+**Comparison:** an earlier 2026-12-09 UT81B reading for load B was **59.0 V DC**. The 2026-12-14 DSO mean was **0.25 V (~0.42%)** higher; tests were not synchronized or at controlled equal temperatures or input voltage, so the difference is descriptive, not a drift specification.
+
+The displayed DC-coupled Pk-Pk (**3.6 V**) happens to equal the **A** ten-minute DC-coupled Pk-Pk result, but **a separate AC-coupled capture of load B**, including frequency and ripple Pk-Pk, remains pending. Automated `Freq = *****` on the largely DC waveform is not treated as a measured frequency. **Input power, PF, actual loaded resistance, and thermal condition were not provided for this load B screenshot.** No tested efficiency is calculated.
+
+**Media provenance:** `6761.jpg` is a photograph uploaded in this project conversation; binary photo not committed to GitHub.
