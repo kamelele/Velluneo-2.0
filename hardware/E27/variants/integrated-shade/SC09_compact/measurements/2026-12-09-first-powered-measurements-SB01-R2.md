@@ -403,3 +403,22 @@ At **100 ms/div and 2.50 kSa/s**, this capture cannot exclude fast switching ove
 **Status:** provisional successful loaded startup in one acquisition; **not** a completed fault-protection, inrush, timing-accuracy or electrical-safety certification.
 
 **Evidence provenance:** the conversation attachment `6775.jpg` is the available photographic evidence; no binary photo was added to the GitHub repository.
+
+## 19. Load C — startup amplitude cursor follow-up (2026-12-14)
+
+**Source:** Hantek DSO2C10 photograph `6776.jpg` submitted by the operator as a follow-up to the previous C startup transient (`6775.jpg`, Section 18). The captured trace remains at **100 ms/div**, CH1 **DC coupling**, **10 V/div**, STOP. No evidence of different load settings was provided; **C = single 470 Ω / 20 W nominal resistor** remains the working assumption.
+
+Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope readout states:
+
+| Cursors/readouts | Displayed result |
+| --- | ---: |
+| AY | **64 V** |
+| BY | **400 mV** |
+| BY−AY | **−63.6 V** |
+
+**Interpretation:** these readouts describe **manually positioned voltage cursor levels**, not a direct automatic measurement of the startup peak, output plateau, nor a startup time. The manually selected upper cursor at **64 V** need not correspond to the final trace mean; the separately measured load C mean was **61.89 V**. The rising trace again appears to approach the final loaded plateau smoothly with no clearly visible large overshoot or repeated restart during the photographed window.
+
+**Pending for a timed startup result:** use **time (X-axis) cursors AX and BX** on the saved acquisition, selecting their intersections with the rising waveform at nominal **~6.2 V (10%)** and **~55.7 V (90%)** of the approximately **61.9 V** final level, and record **BX−AX as t10-90**. This 10–90% rise time is a different quantity from the time to settle near the final plateau and from mains-application-to-start delay. The 100 ms/div timebase enables a rough assessment; it cannot quantify fast spikes, or prove protection/compliance. A higher time-resolution repeat can be considered if a formal rise-time tolerance is needed.
+
+**Evidence provenance:** source photo `6776.jpg` was posted in the project conversation; binary photo not committed to GitHub.
+
