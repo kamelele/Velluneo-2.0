@@ -489,3 +489,23 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Evidence provenance:** `6779.jpg` exists in the chat's uploaded evidence, not committed as a GitHub binary.
 
+## 23. Load C — revised startup time-cursor positions (2026-12-14)
+
+**Source:** operator-supplied Hantek DSO2C10 photograph `6780.jpg`. It captures the startup output voltage of SC09-SB01-R2 under **load C = nominal 470 Ω**, with the same Hantek HT8050 differential output probe arrangement as previously documented. Scope display: **STOP, CH1 DC, 10 V/div, 100 ms/div**, acquisition shown as **2.50 kSa/s**, 4 kpt.
+
+| Instrument cursor field | Displayed |
+| --- | ---: |
+| AX | **−10 ms** |
+| BX | **−282 ms** |
+| BX−AX | **272 ms** (displayed magnitude) |
+| 1/dX | **3.676 Hz** (inverse cursor spacing; not ripple frequency) |
+| AY | **63.6 V** |
+| BY | **0.000 V** |
+| BY−AY | **−63.6 V** |
+
+**Interpretation:** This is the operator's *revised manual cursor placement* around the startup rising edge and the near-steady output region. It shows a selected interval of approximately **272 ms**, but **the X cursors are not visibly both at defined 10% and 90% voltage crossings**. The first is near the onset of the rise and the second is in the leveling region; therefore **272 ms is not a qualified t10–90 rise time** nor a mains-applied-to-output startup delay. It may be used as a **descriptive cursor-interval observation** during loaded startup. The waveform rises smoothly toward approximately 62 V with visible ripple and no apparent large overshoot or repeated restart in the capture; this is a qualitative observation only.
+
+**Status:** further cursor refinements are optional at the preliminary test-documentation stage. Planned remaining scope studies can focus on output high-frequency components, slow variations, and controlled no-load behavior only after setup review. Thermography and actual LED-panel tests remain postponed.
+
+**Evidence provenance:** photo `6780.jpg` is available in this conversation but its binary is not committed to GitHub.
+
