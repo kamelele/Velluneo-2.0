@@ -444,3 +444,28 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Evidence provenance:** `6777.jpg` exists in the project conversation; binary file not committed to GitHub.
 
+## 21. Load C — output power-off transient (2026-12-14)
+
+**Source:** owner-provided Hantek DSO2C10 photograph `6778.jpg`, after power was switched off while the SC09-SB01-R2 remained connected to **load C = 470 Ω / 20 W nominal**. The previously documented Hantek HT8050 differential output probe (physical 1/50, matching CH1 50X) is assumed unchanged; instrument setup not independently revalidated in this photograph.
+
+| Observation | Screen reading / qualitative result |
+| --- | --- |
+| Channel coupling | **CH1 DC** |
+| Horizontal time base | **100 ms/div** |
+| Vertical scale | **10 V/div** |
+| Captured state | **STOP**, single power-down trace |
+| Output before disconnection | Approximately **60–62 V** with visible ripple |
+| Output after the transient | **Near 0 V** at the plotted differential J2 terminals |
+| Cursor AX | **130 ms** |
+| Cursor BX | **−256 ms** |
+| Cursor interval (BX−AX) | **−386 ms** (magnitude **386 ms**) |
+| Cursor AY | **64 V** |
+| Cursor BY | **0.000 V** |
+| Visible recovery/restart after drop | **Not observed within this ~1 s capture** |
+
+**Interpretation:** A monotonic, rapidly falling output-voltage transient follows supply disconnection and approaches the displayed zero baseline. The **386 ms** reading is the chosen separation of X-axis cursors; the current cursor positions do not appear placed at defined 90% and 10% crossings. **Do not record 386 ms as the formal 90–10% fall time** or as a guaranteed full discharge time. The major falling section is visually shorter than this interval, but precise falling time requires placing X cursors at approximately **55.7 V** and **6.2 V** (90% and 10% of the ~61.9 V plateau) on the same captured trace, or an automated well-defined fall-time measurement.
+
+**Critical scope limit:** this is a **differential output voltage J2 measurement only**. It does **not** establish safe voltage on internal capacitors or between output/PCB and earth, which may remain hazardous in this mains-referenced non-isolated driver. Do not equate plotted J2 ~0 V to a generally de-energized or touch-safe system.
+
+**Evidence provenance:** `6778.jpg` exists as conversation-uploaded photographic evidence and is **not committed to GitHub**.
+
