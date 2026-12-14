@@ -188,3 +188,22 @@ A previous warm-up observation for the **same load A** was **8.6 W**, later **8.
 **Illustrative only:** previous output A measurement showed **56.31 V total RMS**, implying **7.421 W** at *nominal* 427.2727 Ω, so an unmatched output/input ratio at 8.8 W would be **84.3%**. This is **not a measured cold-start or steady-state efficiency**, because output voltage was not measured concurrently with the cold input values. Follow up with near-simultaneous measurements after defined stabilization, and separately record resistor and board temperatures if a thermal run is conducted.
 
 **Media provenance:** `6750.jpg`, `6749.jpg`, `6748.jpg`, `6747.jpg` were provided in this project conversation; image files are **not committed to GitHub**.
+
+## 11. Five-minute warm-up input power readings — load A (2026-12-14)
+
+**Operator-reported timing:** approximately **5 minutes after energizing** the SC09-SB01-R2 with **load A = 470 Ω in parallel with 4.7 kΩ**. These are sequential photographs of the **UNI-T UT230B-EU**, not synchronized or calibrated multichannel data. The thermal state of the PCB and the load was not directly measured.
+
+| Parameter | Cold / immediately after switch-on | At approximately 5 min | 5-min evidence |
+| --- | ---: | ---: | --- |
+| Input RMS voltage | 239.0 V AC | **238.5 V AC** | `6752.jpg` |
+| Input RMS current | 0.041 A | **0.040 A** | `6751.jpg` |
+| Input real power | 8.8 W | **8.5 W** | `6754.jpg` |
+| Power factor PF | 0.89 | **0.89** | `6753.jpg` |
+| Apparent power (calculated U×I) | 9.799 VA | **9.540 VA** | derived |
+| P cross-check (U×I×PF) | 8.721 W | **8.491 W** | derived |
+
+From the displayed values, input real power declined **0.3 W, approximately 3.4%** over the observation interval. Input voltage also changed by **-0.5 V**, and the displayed input current rounded from 41 mA to 40 mA; PF stayed at displayed 0.89. The 5-minute algebraic power cross-check **238.5 × 0.040 × 0.89 = 8.4906 W** agrees closely with the 8.5 W display, allowing for rounding.
+
+**Interpretation limit:** these readings establish the meter's displayed input properties at the two times only. They do **not** show whether the load/PCB reached thermal steady state, isolate temperature as the cause of the 0.3 W change, measure inrush, or produce a synchronized efficiency figure. Output voltage and load temperature at the five-minute point remain unavailable. A corresponding **10-minute** set is pending (the operator indicated it would be collected), not assumed.
+
+**Media provenance:** `6751.jpg`, `6752.jpg`, `6753.jpg`, `6754.jpg` were posted in the project conversation; image files are **not committed to GitHub**.
