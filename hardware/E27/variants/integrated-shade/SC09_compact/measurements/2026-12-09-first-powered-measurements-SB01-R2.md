@@ -670,3 +670,33 @@ The resulting **8.17 W output** and **~87.8% indicative conversion ratio** are e
 
 **Evidence provenance:** photo `6788.jpg` was supplied in the conversation but the binary is **not committed to GitHub**.
 
+## 31. Load C — closely timed I/O power observations (2026-12-14)
+
+**Sources:** Six owner-provided images `6789.jpg` through `6794.jpg`, described by the operator as recorded in **the same moment**; Hantek DSO2C10 voltage capture, UNI-T UT61E+ DC current display and UNI-T UT230B-EU input-power meter screens. **Load:** C = single nominal **470 Ω / 20 W** resistor. Previously documented Hantek HT8050 differential output probe (1/50 physical, CH1 50X) is assumed unchanged; exact physical meter connections are not visible in these instrument display photographs.
+
+| Direct observation | Displayed result |
+| --- | ---: |
+| Output voltage Avg (Hantek DC) | **60.32 V** |
+| Output voltage RMS in the same scope record | **60.32 V** |
+| Scope local-window Vmin / Vmax | **59 V / 62 V** |
+| Scope local-window peak-to-peak | **3.0 Vpp** |
+| Output current DC (UT61E+) | **0.131 A (131 mA)** |
+| Input real power (UT230B-EU) | **9.2 W** |
+| Input voltage RMS | **238.5 V AC** |
+| Input current RMS | **0.043 A (43 mA)** |
+| Power factor | **0.89** |
+
+**Scope configuration:** DC, **25 V/div**, **200 µs/div**, 1.25 MSa/s, 4 kpt, AUTO. Thus the visible roughly **2 ms** time window covers only part of the established approximately **10 ms period** of the mains-derived ~100 Hz output ripple. Consequently **60.32 V Avg is a short-window average, not a fully cycle-averaged output voltage**. It is not directly interchangeable with the earlier ~61.89 V from a longer window. The displayed **3.0 Vpp** also belongs only to that short window.
+
+### Indicative, cross-instrument calculations
+
+- **Pout ≈ Uout × Iout = 60.32 V × 0.131 A = 7.902 W.**
+- **η ≈ Pout / Pin × 100% = 85.9%.** Provisional, not qualified efficiency.
+- **Pin−Pout ≈ 1.30 W**, tentative loss estimate.
+- **Input apparent power ≈ 10.255 VA**; **apparent power × PF ≈ 9.127 W**, close to the observed 9.2 W within rounding/sequential readings.
+- **Voltage/current implied equivalent resistance ≈ 460.46 Ω**, about **-2.03%** versus the 470 Ω nominal. This is diagnostic only; the true resistor value and series ammeter burden were not separately characterized.
+
+**Qualification:** The operator states these readings are effectively simultaneous, but the instruments are not synchronized and the 200 µs/div voltage capture does not average a full output-ripple cycle. Therefore **85.9% is a first estimate**, not a final certified result. For a stronger one-point efficiency figure, preserve the current 470 Ω test fixture and in-series current sensing, change only the Hantek **DC timebase to 5 ms/div** (approximately five full ripple cycles visible), and record output **Avg** together with UT61E+ current and UT230B-EU real input power. Use correctly rated differential measurement and the guarded setup as before; no rewiring while energized.
+
+**Evidence:** The photos `6789.jpg`–`6794.jpg` are accessible in the project conversation; their binary contents were not committed to this GitHub report.
+
