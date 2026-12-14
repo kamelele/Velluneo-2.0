@@ -581,3 +581,28 @@ The on-screen automatic frequency **82.78 kHz is not accepted as a switching-fre
 
 **Provenance:** `6785.jpg` exists in the conversation uploads; no binary uploaded to GitHub.
 
+## 27. Load C — long-timebase output stability screenshot (2026-12-14)
+
+**Source:** owner-uploaded photograph `6786.jpg` of Hantek DSO2C10 after the previously requested longer observation. Assumed unchanged load **C = 470 Ω nominal**, output measured using the previously installed Hantek HT8050 differential probe (physical 1/50 with scope CH1 Probe 50X). Exact unchanged probe settings not independently shown.
+
+| Screen field | Recorded value |
+| --- | ---: |
+| CH1 coupling | **DC** |
+| Vertical scale | **5 V/div** |
+| Horizontal time base | **5 s/div** |
+| Sampling rate | **50.00 Sa/s** |
+| Record depth | **4 kpt** |
+| Scope state | **STOP** |
+| Automatically displayed peak-to-peak voltage | **3.2 V** |
+| Automatically displayed frequency | **0.06 Hz** |
+
+**Visual result:** The displayed signal remains in the vicinity of the previously measured load-C **~61.89 V** plateau, with several slow variations across the photographed time window, and **no large collapse to zero or obvious restart is visible**. Approximately **5 s/div** across the visible graticule corresponds to an observation window on the order of **tens of seconds** (approximately **50 s at ten conventional horizontal divisions**), but the total elapsed wall-clock monitoring time cannot be independently established from this photograph.
+
+**Aliasing limitation:** At **50 samples/s**, the Nyquist limit is only **25 Hz**. The previously observed approximately **100 Hz mains-related output ripple** cannot be faithfully represented here; a **0.06 Hz** automatic readout and smooth long-period oscillations can arise from aliasing or auto-measurement algorithms and **must not be interpreted as a verified physical 0.06 Hz output oscillation**. Also, the displayed **3.2 Vpp** is not a robust measure of true low-frequency variation or of high-frequency ripple at this sampling rate. Do not equate the slow trace width with a guaranteed long-term voltage regulation limit.
+
+**Conclusion:** This is a useful **qualitative long-timebase stability screen** showing no obvious complete shutdown/restart over the captured window. It does **not** exclude shorter output collapses, require exact clock-stable ripple or establish thermal steady-state operation.
+
+**Next stage:** report A/B/C basic DC output, input power, ripple, startup, power-off and fast-output spike observations as complete for the initial bench pass, with thermography and actual LED-panel tests deferred. Any subsequent 30-second high-sensitivity dropout or slow-drift test should use a sampling method that avoids aliasing and records appropriate min/max or event-triggered dropouts.
+
+**Provenance:** `6786.jpg` is conversation photo evidence; binary is not uploaded to GitHub.
+
