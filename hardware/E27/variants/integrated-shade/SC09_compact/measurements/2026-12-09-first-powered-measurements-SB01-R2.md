@@ -377,3 +377,29 @@ This corrected capture **supersedes** the coarse-scale 4.0 Vpp/25.28 Hz observat
 **Working status:** basic load A/B/C DC output, input power and AC ripple measurements have been obtained, but more accurate ripple verification and startup/thermal tests remain open. No temperature, actual resistance, optical flicker, galvanic isolation or mains safety compliance has been certified.
 
 **Evidence provenance:** `6769.jpg`, `6770.jpg`, `6771.jpg`, `6772.jpg`, `6773.jpg`, `6774.jpg` are owner-supplied conversation photographs; the binaries are **not committed to GitHub**.
+
+## 18. Load C — first startup transient capture (2026-12-14)
+
+**Source:** Hantek DSO2C10 screen photograph `6775.jpg`, supplied by the operator. **Load:** C = single nominal **470 Ω / 20 W** resistor. Previous configuration: differential Hantek HT8050 probe physically at 1/50 with matching DSO2C10 CH1 Probe 50X; not reverified from this screenshot.
+
+| Setting / observation | Value or description |
+| --- | --- |
+| Scope capture mode | STOP following requested single-shot startup acquisition; capture history not independently available |
+| CH1 coupling | DC |
+| Horizontal scale | **100 ms/div** |
+| Vertical scale | **10 V/div** |
+| Sample rate / depth shown | **2.50 kSa/s**, 4 kpt |
+| Trigger level shown | **10 V** |
+| Pre-start output | Approximately **0 V**, visually level for several divisions |
+| Post-start plateau | Approximately **62 V** from graph scale, consistent with load C DC Avg **61.89 V** observed separately (`6768.jpg`) |
+| Rise character | Monotonic, initially steep, then gradually approaching the plateau; regular ripple visible after rising |
+| Visible restart/hiccup or large overshoot | **Not apparent within this single photographed ~1 s window** |
+| Approximate approach toward plateau | **Several hundred milliseconds, roughly 0.3–0.5 s** after the visible beginning of the rise, inferred coarsely from 100 ms/div; **not a cursor-based timing result** |
+
+The trace clearly shows the transition from approximately zero output voltage to the expected loaded 60–62 V region, followed by smaller periodic output-voltage ripple. It **does not** show a clear overshoot above its final level or a further restart within the photographed time interval. No exact rise time to 90%, settle-to-1% time, absolute start delay from applying mains, or peak voltage can be qualified from this photo. In particular, triggering on rising output at 10 V does **not** capture the full elapsed startup delay relative to mains energization; the pre-trigger flat segment alone is not a measurement of mains-to-output delay.
+
+At **100 ms/div and 2.50 kSa/s**, this capture cannot exclude fast switching overshoots, very brief voltage spikes or startup anomalies outside the recorded interval. For a more detailed startup characterization, repeat at a suitable shorter timebase and use scope cursors to mark 10% and 90% rise thresholds or to quantify the settling interval, maintaining the verified differential measurement setup. A later longer-period check may still be useful for restart detection.
+
+**Status:** provisional successful loaded startup in one acquisition; **not** a completed fault-protection, inrush, timing-accuracy or electrical-safety certification.
+
+**Evidence provenance:** the conversation attachment `6775.jpg` is the available photographic evidence; no binary photo was added to the GitHub repository.
