@@ -768,3 +768,25 @@ Input crosscheck from rounded values: **238.0 V × 0.042 A × 0.89 = 8.896 W**, 
 
 **Evidence provenance:** Six images supplied in conversation; binary photo files are not included in this repository report.
 
+## 34. Load B — corrected total-current measurement (2026-12-14)
+
+**Source:** six replacement operator photographs, `6802.jpg` through `6807.jpg`, supplied immediately after the operator stated **"poprawione"** to resolve the preceding Section 33 current-branch ambiguity. **Load B = 470 Ω in parallel with 10 kΩ nominal, R_eq ≈ 448.90 Ω.** Connection topology is consistent with the new readings but exact meter wiring is not visible in these instrument-screen photographs.
+
+| Parameter | Corrected measured indication |
+| --- | ---: |
+| Hantek DSO2C10 CH1 DC mean, 5 ms/div, 10 V/div | **59.02 V** |
+| Hantek output RMS | **59.03 V** |
+| Hantek output Vmin / Vmax | **57.6 / 60.8 V** |
+| Hantek displayed output Pk-Pk | **3.2 Vpp**, DC-coupled at 10 V/div; approximate |
+| UNI-T UT61E+ DC output ammeter | **0.132 A (132 mA)** |
+| UNI-T UT230B-EU input active power | **8.9 W** |
+| UNI-T UT230B-EU input power factor | **0.89** |
+| Input RMS voltage | **237.1 V AC** |
+| Input RMS current | **0.042 A (42 mA)** |
+
+**Calculations:** From displayed Uavg and Iout, **Pout ≈ 59.02 × 0.132 = 7.79064 W ≈ 7.79 W**. From displayed real input power, **estimated η ≈ 7.79064/8.9 = 87.54% ≈ 87.5%**; indicative loss **8.9−7.79064 = 1.10936 W ≈ 1.11 W**. **Predicted total DC branch current** if nominal resistance accurate: **59.02/448.90067 = 0.13148 A (131.5 mA)**, matching displayed **132 mA**. Input crosscheck: **237.1 × 0.042 × 0.89 ≈ 8.86 W**, consistent with displayed 8.9 W to measurement rounding. Unlike the prior 125 mA readout (Section 33), the newly displayed 132 mA is consistent with total current through the two parallel legs. Prior setup error remains a hypothesis, not a confirmed wiring diagnosis.
+
+**Confidence:** The corrected ~87.5% is a well-supported **preliminary bench estimate**, not a traceable efficiency measurement. Output is mains-referenced and non-isolated; the scope used the previously arranged HT8050 differential output probe (probe setting assumed unchanged). Current-connection accuracy is inferred from consistency but cannot be independently established from face-only photographs. Thermal and actual LED-panel tests remain outstanding.
+
+**Provenance:** user photographs `6802.jpg`–`6807.jpg` exist in the conversation but binaries have not been committed to the repository.
+
