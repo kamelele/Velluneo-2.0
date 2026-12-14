@@ -557,3 +557,27 @@ The on-screen automatic frequency **82.78 kHz is not accepted as a switching-fre
 
 **Evidence provenance:** `6784.jpg` supplied in conversation; binary photo not committed to GitHub.
 
+## 26. Load C — preliminary slow-timebase stability screen (2026-12-14)
+
+**Source:** Hantek DSO2C10 photograph `6785.jpg`, user-provided. **Load:** C = 470 Ω / 20 W nominal, as in previous tests. Output measured with the existing Hantek HT8050 differential probe configuration (physical 1/50, matching CH1 50X), assumed unchanged, not independently validated from this photograph.
+
+| Display field | Recorded value |
+| --- | --- |
+| CH1 coupling | **DC** |
+| Vertical scale | **5 V/div** (not the earlier proposed 10 V/div) |
+| Horizontal timebase | **1 s/div** |
+| Sample rate | **250.00 Sa/s** |
+| Memory setting | **4 kpt** |
+| Automatic Pk-Pk | **3.2 V** |
+| Automatic Freq | **50.00 Hz** (not accepted as a verified ripple frequency) |
+| Acquisition/trigger status | **ARM** (FPGA acquiring pre-trigger data) |
+| Trigger level | **30 V** |
+
+**Visual interpretation:** a relatively horizontal, thick band lies near the previously measured ~62 V output level. In the portion visible on this screen there is **no evident large output collapse or restart**. There is a modest apparent vertical drift across the horizontal span; screen geometry is insufficient to quantify or isolate it from sampling, fluctuations and instrument behavior. No independently measured synchronized input power or external thermal condition accompanies this photograph.
+
+**Critical limitation:** `ARM` is **not** the same as a completed **STOP** acquisition, nor proof that a fresh triggered record spanning 30 s was captured. Per the Hantek DSO2000 manual, `ARM` indicates FPGA pre-trigger acquisition; `STOP` indicates completed/ceased acquisition and `ROLL` indicates active scrolling. At **1 s/div**, the visible graticule represents roughly **10 s** horizontally, not a fully documented 30-second history. Further, **250 Sa/s** is too sparse to reliably quantify a ~100 Hz ripple waveform or isolated high-frequency excursions: the displayed **50.00 Hz** auto reading is not taken as evidence that the actual mains-related 100 Hz modulation changed frequency. The **3.2 Vpp** is a value captured at this low-sample-rate/timebase, not an accepted ripple specification.
+
+**Recommended completion of long-term check:** leave the differential probe and 470 Ω load connected via the guarded fixture; put the scope in continuous **RUN** with trigger mode **AUTO** rather than armed single-shot acquisition, set about **5 s/div** (or select **ROLL** acquisition, available at timebases ≥100 ms/div), observe approximately **30–60 s**, and take a **STOP** screenshot. At such slow timebases use the capture only to detect relatively large, sustained drops, shutdown/restarts or drift; it may miss brief transients. For a sensitive dropout check use a separate suitably triggered event capture with higher sampling rate.
+
+**Provenance:** `6785.jpg` exists in the conversation uploads; no binary uploaded to GitHub.
+
