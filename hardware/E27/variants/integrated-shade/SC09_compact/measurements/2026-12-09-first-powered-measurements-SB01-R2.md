@@ -53,7 +53,7 @@ The loaded measured voltages are below the simple 133.4 mA design predictions by
 
 ## 4. Oscilloscope evidence and limits
 
-The displayed loaded traces appear approximately horizontal **at the photographed 20 V/div scale**. At that setting it is not possible to determine the output ripple in mV or Vpp, evaluate 100 Hz modulation, quantify switching ripple or rule out brief disturbances. No start-up waveform, no load-step capture, and no triggered no-load transient record were provided.
+The 2026-12-09 UT81B loaded traces appear approximately horizontal **at the photographed 20 V/div scale**. At that setting they cannot resolve output ripple, 100 Hz modulation, switching ripple or brief disturbances. **A follow-up DSO2C10 measurement on 2026-12-14 resolves ~100 Hz output ripple for load A; see Section 8.** Load B/C ripple, start-up waveform, load-step capture, and triggered no-load transients remain unrecorded.
 
 The UT81B was used as the available oscilloscope/DMM. The actual probe topology, attenuation, instrument specification applicability and calibration status were not recorded. No electrical-safety or galvanic-isolation assessment of the bench is implied by these observations.
 
@@ -61,12 +61,12 @@ The UT81B was used as the available oscilloscope/DMM. The actual probe topology,
 
 1. Measure **actual isolated load-network DC resistance** for A, B and C, and record resistor tolerances and the wiring configuration, with supply disconnected and discharge verified.
 2. Measure input **U_AC, I_AC RMS, real input P, apparent power and power factor** with a suitable instrument, including the actual line voltage used in these trials.
-3. Record loaded output voltage ripple **Vpp / frequency**, a start-up waveform and any long-period oscillation using an appropriate differential or genuinely isolated measurement path.
+3. Repeat loaded output voltage ripple **Vpp / frequency** for **B and C** using a suitable differential or genuinely isolated measurement path; load **A** was measured on 2026-12-14 (Section 8). Capture a start-up waveform and check any long-period oscillation.
 4. Measure temperature rise of **U1, T1, legacy L1 (100 Ω damper), RF1, C6**, and the external 470 Ω load after a defined warm-up time.
 5. Under a separately reviewed procedure, characterize open-load voltage/time behavior, OVP and automatic restart if present. No destructive fault injection is part of this first measurement record.
 6. Repeat at relevant input and thermal corners if required for a later acceptance packet; do not infer 207–253 VAC qualification from these observations.
 
-**Unrecorded conditions:** independently measured input voltage, ambient temperature, operating duration before reading, calibrated current, input power, ripple Vpp, high-speed transients, exact resistance and source video completeness. No EMI, surge, short-circuit, output safety or optical measurements were performed as part of this report.
+**Unrecorded conditions:** independently measured input voltage, ambient temperature, calibrated current, input power, ripple Vpp for B/C, high-speed transients, exact resistance, source video completeness and repeatable thermal steady state. No EMI, surge, short-circuit, output safety or optical measurements were performed as part of this report. For the 2026-12-14 A follow-up, one-off captures were provided but a controlled elapsed warm-up time was not independently verified.
 
 ## 6. Evidence provenance
 
@@ -78,6 +78,8 @@ Source files supplied in the conversation, **not uploaded to GitHub**:
 | Test B bench and display | `6468.jpg`, `6467.jpg` | 59.0 V DC, scope overview |
 | Test C bench and display | `6470.jpg`, `6471.jpg` | 61.5 V DC, scope overview |
 | No external load bench and video | `6475.jpg`, `6473.mp4` | Changing DC readings, sampled 66.1–75.2 V |
+| Follow-up A, AC-coupled oscilloscope | `6742.jpg`, `6743.jpg` | 99.44 / 99.84 Hz; 3.06 / 3.08 Vpp |
+| Follow-up A, DC-coupled oscilloscope | `6744.jpg` | Avg 56.3 V, RMS 56.31 V, min 54.8 V, max 58.4 V, 3.6 Vpp |
 
 These filenames identify conversation evidence only; they are not links to repository artifacts. Original media must be retained separately if the report is later used as formal traceable test evidence.
 
@@ -91,3 +93,51 @@ These filenames identify conversation evidence only; they are not links to repos
 - **Independent review:** not performed as part of recording the user-provided observations. No stage approval is claimed.
 
 See [README.SB01-R2.md](../README.SB01-R2.md), [NORMAL_REVIEW.SB01-R2.md](../NORMAL_REVIEW.SB01-R2.md), [prototype-gates.SB01.json](../prototype-gates.SB01.json) and [BRINGUP_UNPOWERED.md](../release-refinement-R2/BRINGUP_UNPOWERED.md) for design basis, outstanding gates and the prior pre-power verification scope.
+
+## 8. Supplementary oscilloscope measurements — load A (2026-12-14)
+
+**Status:** Follow-up to record 01; owner-supplied photographs of actual oscilloscope screens, not independently calibrated laboratory measurements. This is a separate measurement session from the 2026-12-09 UT81B readings. No new CAD/PCB/BOM changes.
+
+**Equipment and configuration observed/reported:** Hantek DSO2C10 digital oscilloscope, Hantek HT8050 high-voltage differential probe set physically to **1/50**, and the DSO2C10 CH1 **Probe = 50X** (as confirmed by the operator in conversation). Data are reported in **output-side volts** with these matching probe settings; **do not multiply by another factor of 50**. CH1 bandwidth limit enabled (BW). External nominal load **A = 470 Ω in parallel with 4.7 kΩ = 427.2727 Ω**. Exact resistor values and line voltage were not independently measured.
+
+### 8.1 AC-coupled ripple captures (photos `6742.jpg`, `6743.jpg`)
+
+| Measure | Capture 1 | Capture 2 |
+| --- | ---: | ---: |
+| CH1 coupling | AC | AC |
+| Vertical scale shown | 500 mV/div | 500 mV/div |
+| Horizontal scale | 2 ms/div | 2 ms/div |
+| Output voltage ripple, Pk-Pk | **3.06 V** | **3.08 V** |
+| Dominant displayed frequency | **99.44 Hz** | **99.84 Hz** |
+| Scope state | STOP / held acquisition | STOP / held acquisition |
+
+The ripple is near **100 Hz**, as expected for a 50 Hz full-wave mains-related component. The two peak-to-peak readings differ by **0.02 V (~0.65%)**. These two selected acquisitions show similar amplitudes, **not** a long-term stability or noise qualification. A 20 MHz bandwidth limit was shown enabled on the channel; the 100 Hz measurement does not characterize wide-band switching spikes or LED optical flicker.
+
+### 8.2 DC-coupled waveform and amplitude summary (photo `6744.jpg`)
+
+| Displayed item | Recorded value |
+| --- | ---: |
+| CH1 coupling | DC |
+| Horizontal scale | 5 ms/div |
+| Vertical scale | 10 V/div |
+| Voltage mean (Avg) | **56.3 V** |
+| Total waveform RMS | **56.31 V** |
+| Minimum (Vmin) | **54.8 V** |
+| Maximum (Vmax) | **58.4 V** |
+| Peak-to-peak (Pk-Pk) | **3.6 V** |
+
+The earlier UT81B result for load A was **56.6 V**; this Hantek follow-up gave **56.3 V**, a difference of **0.3 V (~0.53%)**. These readings were not simultaneous, so the difference cannot be assigned solely to meter uncertainty or supply drift.
+
+For nominal **R = 427.2727 Ω**, the calculated mean load current from Hantek Avg is **131.77 mA** (not a direct current measurement), and the calculated load power using the displayed **total RMS voltage** is **7.42 W**. At a representative AC-coupled ripple of **3.07 Vpp**, estimated current ripple for a *pure resistive* load is **7.19 mApp**; this is **not** the measured ripple of an actual LED panel.
+
+The DC-coupled Pk-Pk (**3.6 V**) and the AC-coupled values (**3.06–3.08 V**) come from separate acquisitions, different coupling settings and display scales. They should **not** be silently merged into a single exact number or interpreted as proof of intermittent fault behavior. Short peaks, trigger phase, waveform duration, drift and instrument limitations can influence the displayed extrema. Automated measurements displaying `*****` or `Overshoot = 200%` on the DC screen are **not** treated as meaningful here.
+
+### 8.3 Interpretation and open verification
+
+- The prototype produced approximately **56.3 V average** under nominal load A during this follow-up.
+- The observed ripple component is **approximately 3.1 Vpp at approximately 100 Hz** in the AC-coupled captures; corresponding full DC waveform extrema were **54.8–58.4 V** in the separate capture.
+- The output has a non-negligible mains-related ripple. This does **not** demonstrate optical flicker compliance or performance with a real LED string.
+- Exact probe calibration/accuracy, AC coupling transfer characteristics, thermal steady state, input voltage, and actual load resistance were not independently established.
+- Next: collect equivalent **DC Avg/RMS/min/max and AC Pk-Pk/frequency** sets for load **B**, then **C**; separately measure input real power/PF, start-up behavior and temperature. Keep the existing SC09 mains-referenced output measurement precautions.
+
+**Source photographs:** `6742.jpg`, `6743.jpg`, `6744.jpg` were posted in the project conversation; binary images are **not** committed to this repository. Preserve originals for later formal test traceability.
