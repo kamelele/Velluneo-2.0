@@ -330,3 +330,50 @@ For comparison only, earlier 2026-12-14 DC-coupled screen measurements for loads
 **Next evidence required:** collect **AC-coupled ripple Pk-Pk and frequency** for C (same HT8050 settings, channel AC coupling, about 500 mV/div and 2 ms/div used for A/B); then input active power, AC voltage, RMS current and PF from the UNI-T UT230B-EU. The displayed value **61.89 V** alone does not establish synchronized conversion efficiency.
 
 **Provenance:** conversation image `6768.jpg`; binary photo not uploaded to the GitHub repository.
+
+## 17. Load C — input power and AC-coupled ripple, approximately 1 min (2026-12-14)
+
+**Test case:** C, external load **470 Ω / 20 W** alone. Operator indicated the captured observations were taken at approximately **one minute**. The previously used Hantek HT8050 differential probe physical 1/50 attenuation and DSO2C10 CH1 50X setting are presumed unchanged (not visible together in the screenshots). Screen photos are not calibration certificates or synchronized multimeter/scope records.
+
+### 17.1 Input-power meter readings (UNI-T UT230B-EU)
+
+| Displayed parameter | Value | Evidence |
+| --- | ---: | --- |
+| Real input power | **9.3 W** | `6770.jpg` |
+| Power factor PF | **0.89** | `6771.jpg` |
+| AC input voltage RMS | **239.3 V** | `6772.jpg` |
+| AC input current RMS | **0.043 A (43 mA)** | `6773.jpg` |
+| Apparent power S (U × I) | **10.29 VA** | Calculated from rounded displays |
+| Arithmetic check P = U × I × PF | **9.16 W** | Calculated from rounded displays |
+
+The 9.16 W cross-check and photographed 9.3 W differ by about 0.14 W (~1.5%), not necessarily evidence of a fault; these are individually rounded sequential displays, and measurement precision has not been established at this operating point.
+
+The separate load C **DC-coupled** capture `6768.jpg` (Section 16) displayed output RMS **61.89 V**, giving **8.150 W** at *nominal* load resistance 470 Ω. The ratio to **9.3 W** input is **87.6% indicative efficiency**. This **is not a simultaneous calibrated efficiency measurement**, since the timing is only approximate and nominal resistance was assumed.
+
+### 17.2 First AC-coupled attempt: coarse scale (`6769.jpg`)
+
+- CH1 AC coupling, **5 ms/div**, **10 V/div**.
+- Displayed **Pk-Pk = 4.0 V**, `Freq = 25.28 Hz` and `Period = 39.56 ms`.
+- At 10 V/div the ripple is a very small screen deflection; automatic period/frequency estimates are not reliable. **Do not treat 25.28 Hz as an established ripple fundamental.** This acquisition is preserved as a superseded, preliminary attempt.
+
+### 17.3 Corrected AC-coupled acquisition (`6774.jpg`)
+
+| Setting/reading | Captured value |
+| --- | ---: |
+| CH1 coupling | **AC** |
+| Horizontal scale | **2 ms/div** |
+| Vertical scale | **500 mV/div** |
+| Acquisition | **125.00 kSa/s**, 4 kpt, trigger status **TD** |
+| Ripple voltage Pk-Pk | **3.5 Vpp** |
+| Automatic frequency | **110.33 Hz** |
+| Automatic period | **9.06 ms** |
+| AC-coupled RMS | **934.59 mV** |
+| AC-coupled Vmin / Vmax | **-1.74 V / +1.76 V** |
+
+This corrected capture **supersedes** the coarse-scale 4.0 Vpp/25.28 Hz observation for working comparison. Compared with A's 3.06–3.08 Vpp and B's 3.14 Vpp AC-coupled readings, C's **3.5 Vpp** is somewhat higher in this sample. For an ideal **470 Ω** resistor, this corresponds to approximately **7.45 mApp** peak-to-peak load-current ripple. It is not a measurement of current modulation in an LED panel.
+
+**Limitations:** the center ripple peak touches or extends beyond the **top edge of the visible graticule**, so the displayed wave may be partially off-screen; a repeated capture with the waveform centered or a temporarily coarser scale is advisable to verify peak-to-peak. The automatic frequency reading **110.33 Hz** is above the nominal **100 Hz** mains-double-frequency expectation, and the trace contains short switching spikes. Verify the period with scope time cursors over several full cycles before claiming a frequency change; do not silently replace the displayed value with 100 Hz.
+
+**Working status:** basic load A/B/C DC output, input power and AC ripple measurements have been obtained, but more accurate ripple verification and startup/thermal tests remain open. No temperature, actual resistance, optical flicker, galvanic isolation or mains safety compliance has been certified.
+
+**Evidence provenance:** `6769.jpg`, `6770.jpg`, `6771.jpg`, `6772.jpg`, `6773.jpg`, `6774.jpg` are owner-supplied conversation photographs; the binaries are **not committed to GitHub**.
