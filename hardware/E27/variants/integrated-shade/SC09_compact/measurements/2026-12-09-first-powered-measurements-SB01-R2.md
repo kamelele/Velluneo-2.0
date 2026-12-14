@@ -790,3 +790,39 @@ Input crosscheck from rounded values: **238.0 V × 0.042 A × 0.89 = 8.896 W**, 
 
 **Provenance:** user photographs `6802.jpg`–`6807.jpg` exist in the conversation but binaries have not been committed to the repository.
 
+
+## 35. Load A — direct current and efficiency, completing A/B/C comparison (2026-12-14)
+
+**Source evidence:** Six photographs of instrument displays submitted by the operator for **load A = nominal 470 Ω in parallel with 4.7 kΩ**: `6808.jpg` through `6813.jpg`. The operator had been instructed to place the DC ammeter in the common lead before the parallel branch as in corrected load B, but actual wiring is not visible in these instrument-facing photographs. Data are **preliminary bench indications**, not calibrated laboratory certification.
+
+| Parameter | Displayed result |
+| --- | ---: |
+| Hantek DSO2C10 CH1 output Avg, DC-coupled | **56.44 V** |
+| Hantek CH1 output RMS | **56.45 V** |
+| Hantek CH1 output Vmin / Vmax | **54.8 / 58.4 V** |
+| Hantek CH1 Pk-Pk | **3.6 Vpp** (on DC-coupled 5 ms/div, 10 V/div display) |
+| UNI-T UT61E+ DC output ammeter | **0.133 A (133 mA)** |
+| UNI-T UT230B-EU input active power | **8.6 W** |
+| Input power factor | **0.89** |
+| Input RMS voltage | **237.9 V AC** |
+| Input RMS current | **0.040 A (40 mA)** |
+| Wattmeter cumulative energy reading | **0.033 kWh** (lifetime/session register, **not attributable to this load A test alone**) |
+
+**Calculations:** nominal equivalent R = **427.27 Ω**; expected current from Ohm's law 56.44 V / 427.27 Ω = **132.09 mA**, matching meter **133 mA**. Pout based on Uavg×I_DC ≈ 56.44 V × 0.133 A = **7.507 W ≈ 7.51 W**; estimated η = 7.507 W / 8.6 W × 100% = **87.3%**; implied loss ≈ **1.09 W**. Input crosscheck using rounded measurements 237.9 V × 0.040 A × 0.89 ≈ **8.47 W**, not exactly 8.6 W because displayed line current and power factor are rounded and images not perfectly simultaneous.
+
+**Ripple indication:** 3.6 Vpp / 56.44 V ≈ **6.4% peak-to-peak voltage fraction** on nominal fixed resistive load. This is **not** an LED flicker or PstLM measurement; meter waveform extrema may include low-frequency envelope, drift and noise.
+
+### Comparison — three nominal test loads (latest corrected available readings)
+
+| Case | Nominal Rload | Uout average | Iout DC | Pin (active) | Pout ≈ Uavg×Idc | Indicative η |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A**: 470 Ω || 4.7 kΩ | **427.27 Ω** | **56.44 V** | **133 mA** | **8.6 W** | **7.51 W** | **87.3%** |
+| **B**: 470 Ω || 10 kΩ | **448.90 Ω** | **59.02 V** | **132 mA** | **8.9 W** | **7.79 W** | **87.5%** |
+| **C**: 470 Ω | **470.00 Ω** | **61.41 V** | **131 mA** | **9.2 W** | **8.04 W** | **87.4%** |
+
+**Interpretation:** Measured mean DC output current is 131–133 mA across three nominal resistive loading conditions and hence broadly agrees with intended ~133.4 mA output. Indicative efficiency is ~87.3–87.5% based on inexpensive instruments and rounded, not fully simultaneous output/input readings. Do not equate resistor-load results with validation for an actual LED panel: LED I-V curves, optical flicker and thermal behavior have not been tested. Likewise, low-frequency ripple observed across resistors warrants LED-current waveform verification when a representative LED string is available.
+
+**Pending work:** thermal camera data, genuine LED panel measurements (photometric/CCT, current ripple), input-voltage range testing using an appropriately rated variable AC source, detailed abnormal/no-load behavior and qualified safety/EMC assessment. Prototype remains a non-isolated mains-referenced driver.
+
+**Photo provenance:** `6808.jpg`–`6813.jpg` were supplied in the conversation. The image binaries are not included in this repository report.
+
