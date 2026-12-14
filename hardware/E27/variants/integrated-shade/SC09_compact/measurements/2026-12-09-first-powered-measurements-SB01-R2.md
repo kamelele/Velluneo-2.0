@@ -207,3 +207,34 @@ From the displayed values, input real power declined **0.3 W, approximately 3.4%
 **Interpretation limit:** these readings establish the meter's displayed input properties at the two times only. They do **not** show whether the load/PCB reached thermal steady state, isolate temperature as the cause of the 0.3 W change, measure inrush, or produce a synchronized efficiency figure. Output voltage and load temperature at the five-minute point remain unavailable. A corresponding **10-minute** set is pending (the operator indicated it would be collected), not assumed.
 
 **Media provenance:** `6751.jpg`, `6752.jpg`, `6753.jpg`, `6754.jpg` were posted in the project conversation; image files are **not committed to GitHub**.
+
+## 12. Ten-minute warm-up input and output readings — load A (2026-12-14)
+
+**Operator-reported timing:** approximately **10 minutes after energizing** SC09-SB01-R2 under confirmed **load A = 470 Ω in parallel with 4.7 kΩ** (nominal **427.2727 Ω**). The UNI-T UT230B-EU input-meter readings and a Hantek DSO2C10 / HT8050 differential output capture were photographed sequentially, not logged as synchronous time-stamped multichannel data. The temperatures of the load and PCB were not independently measured.
+
+| Parameter | Cold / shortly after start | 5 minutes | ~10 minutes | 10-min evidence |
+| --- | ---: | ---: | ---: | --- |
+| Input AC voltage RMS | 239.0 V | 238.5 V | **239.0 V** | `6759.jpg` |
+| Input AC current RMS | 0.041 A | 0.040 A | **0.040 A** | `6760.jpg` |
+| Input active power | 8.8 W | 8.5 W | **8.5 W** | `6757.jpg` |
+| Input power factor | 0.89 | 0.89 | **0.88** | `6758.jpg` |
+| Output voltage Avg (DSO) | — | — | **56.12 V** | `6756.jpg` |
+| Output voltage total RMS (DSO) | — | — | **56.13 V** | `6756.jpg` |
+| Output voltage min / max (DSO) | — | — | **54.4 V / 58.0 V** | `6756.jpg` |
+| Output voltage Pk-Pk (DC-coupled DSO) | — | — | **3.6 V** | `6756.jpg` |
+
+The DSO capture shows CH1 DC coupling, **5 ms/div**, **10 V/div**, and enabled channel bandwidth limit (BW status in earlier capture). This peak-to-peak figure from DC coupling is a separate acquisition from the **3.06–3.08 Vpp / ~100 Hz** AC-coupled captures in Section 8. Frequency is blank (unavailable) in the ten-minute DC screen and is **not** recorded as a ten-minute measurement.
+
+### Derived, not direct measurements
+
+- Five-minute and ten-minute power consumption were both displayed as **8.5 W**; this demonstrates agreement at the **0.1 W display resolution** for the operator's reported elapsed times, not proof of thermal equilibrium.
+- At 10 min: **S = 239.0 V × 0.040 A = 9.56 VA**; **P reconstructed from rounded values = 239.0 × 0.040 × 0.88 = 8.41 W**, versus displayed **8.5 W**. The ~0.09 W difference is plausibly associated with separate screen samples, rounding and meter accuracy.
+- Calculated nominal mean output current: **131.34 mA** using 56.12 V / 427.2727 Ω.
+- Calculated nominal resistor output power: **7.374 W** using the displayed **total** output voltage RMS of 56.13 V.
+- **Indicative** input/output power ratio: **86.7%**, using separately photographed readings of 8.5 W (input) and 7.374 W (nominal load output). This is **not** an uncertainty-qualified or strictly simultaneous measurement of conversion efficiency.
+- Compared with the earlier A DC screenshot mean **56.3 V**, mean output voltage is lower by **0.18 V (~0.32%)**; the timing of the earlier acquisition relative to cold start was not independently verified. These short observations indicate approximate electrical stability but do not establish temperature or long-term stability.
+- Over the cold-to-10-min observation period, displayed input active power changed from **8.8 W to 8.5 W**; avoid assigning a unique thermal cause without temperature and line-controlled data.
+
+**Next work:** preserve data and move to equivalent DC / AC ripple and input measurements for load B and subsequently C, with all load reconfiguration performed after disconnecting and checking output capacitor discharge. A prolonged thermal qualification requires a temperature measurement method and heat-safe resistor mounting.
+
+**Media provenance:** original uploaded `6756.jpg`, `6757.jpg`, `6758.jpg`, `6759.jpg`, `6760.jpg` remain conversation evidence; photo files are **not committed to GitHub**.
