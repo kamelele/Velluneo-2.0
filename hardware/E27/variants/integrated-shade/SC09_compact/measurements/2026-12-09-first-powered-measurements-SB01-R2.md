@@ -305,3 +305,28 @@ The B ripple capture (Section 14) showed **3.14 Vpp AC-coupled**; this should no
 **Still open for B:** repeat measurements after warm-up if required, precise frequency assessment of the ripple, calibrated or near-synchronous power measurements, actual load resistance, ambient and component temperatures. Then collect C data with the same format.
 
 **Media provenance:** `6764.jpg`, `6765.jpg`, `6766.jpg`, `6767.jpg` are owner-supplied conversation photos and are **not committed to GitHub**.
+
+## 16. Load C — first DC-coupled oscilloscope capture (2026-12-14)
+
+**Source:** Hantek DSO2C10 screen photograph `6768.jpg`, supplied by the operator. **Load C:** **470 Ω / 20 W** alone, nominal resistance 470 Ω. The HT8050 differential probe physical 1/50 attenuation and DSO2C10 CH1 Probe 50X settings were used for the preceding tests and are assumed unchanged here; this is **not independently reconfirmed** in `6768.jpg`.
+
+| Observed setting or measurement | Value |
+| --- | ---: |
+| CH1 coupling | **DC** |
+| Horizontal time base | **5 ms/div** |
+| CH1 vertical scale | **10 V/div** |
+| Output voltage Avg | **61.89 V** |
+| Output voltage RMS | **61.89 V** |
+| Output voltage Vmin | **60.4 V** |
+| Output voltage Vmax | **63.6 V** |
+| Output DC-coupled peak-to-peak voltage | **3.2 Vpp** |
+| Output mean current estimate, nominal 470 Ω | **131.68 mA** (derived, not directly measured) |
+| Output resistor power estimate, nominal 470 Ω | **8.150 W** (derived using displayed RMS voltage) |
+
+The preceding 2026-12-09 handheld instrument result for load C was **61.5 V DC**. The DSO mean here is **0.39 V (~0.63%) higher**; the readings were obtained in different sessions with uncontrolled input voltage and thermal state, so this is not a quantified drift.
+
+For comparison only, earlier 2026-12-14 DC-coupled screen measurements for loads A and B displayed **3.6 Vpp** each; C displays **3.2 Vpp** in this acquisition. Do **not** infer a definitive regulation trend solely from separate peak measurements. The DC screen shows no meaningful `Freq` value (`*****`); this is not a frequency result.
+
+**Next evidence required:** collect **AC-coupled ripple Pk-Pk and frequency** for C (same HT8050 settings, channel AC coupling, about 500 mV/div and 2 ms/div used for A/B); then input active power, AC voltage, RMS current and PF from the UNI-T UT230B-EU. The displayed value **61.89 V** alone does not establish synchronized conversion efficiency.
+
+**Provenance:** conversation image `6768.jpg`; binary photo not uploaded to the GitHub repository.
