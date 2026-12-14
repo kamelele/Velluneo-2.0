@@ -509,3 +509,28 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Evidence provenance:** photo `6780.jpg` is available in this conversation but its binary is not committed to GitHub.
 
+## 24. Load C — fast-output disturbance capture (2026-12-14)
+
+**Source:** Hantek DSO2C10 screen photograph `6783.jpg` submitted by the operator. Test assumes unchanged **load C = single 470 Ω / 20 W nominal resistor** and previously documented differential Hantek HT8050 voltage probe with physical 1/50 attenuation and matching CH1 50X probe factor. **No direct independent verification of the probe setting and bandwidth mode** was made from this photo. Scope is in **STOP** state.
+
+| Display field | Observed value |
+| --- | ---: |
+| CH1 coupling | **AC** |
+| Vertical scale | **500 mV/div** |
+| Timebase | **10 µs/div** |
+| Sample rate | **25.00 MSa/s** |
+| Memory depth | **4 kpt** |
+| Automatically displayed peak-to-peak voltage | **1.16 Vpp** |
+| Automatically displayed frequency | **384.62 kHz** |
+| Channel bandwidth limiting | **Not explicitly displayed**; prior operator setup was BW limit OFF |
+
+**Observations:** The trace has a slowly varying baseline with intermittent, narrow, both-polarity excursions of unequal size. The **1.16 Vpp** reading is the peak-to-peak range of **this particular fast time-window acquisition**, including narrow spikes and any measurement pickup; it is **not the output's 100 Hz ripple amplitude**, which was measured separately on C at approximately **3.50 Vpp** using 2 ms/div. Peak-to-peak values from different bandwidths/time windows are not simply additive.
+
+**Instrument caveat:** the automatically calculated **384.62 kHz** frequency is **not accepted as a measured switching frequency**, because the narrow excursions do not show clearly consistent periodic timing and the auto frequency algorithm may trigger on spikes/noise. The HF signal cannot yet be attributed uniquely to driver switching: cable/probe coupling, measurement layout, ringing and instrument pickup may contribute. Do **not** infer a conducted-EMI compliance result from this screen.
+
+**Recommended immediate follow-up while scope is available:** keep the same load/probe arrangement, **CH1 AC, 500 mV/div, 10 µs/div** and enable **20 MHz CH1 bandwidth limit**. Save the resulting screenshot and Pk-Pk for **BW ON vs original BW OFF comparison** if the original bandwidth setting is confirmed. After that, obtain a second fast capture with a stable edge trigger or finer timebase to determine whether spikes show consistent periodic timing. Do not ground any output node with the oscilloscope chassis; use the differential probe as already configured.
+
+**Safety scope:** The SC09 LED output remains **mains-referenced and non-isolated**, despite the ~62 V differential operating voltage. Only operate through the approved protected setup with output probe connected before energizing; avoid contact with uninsulated conductors and equipment grounds.
+
+**Provenance:** `6783.jpg` exists as a conversation attachment, not uploaded as a binary file to GitHub.
+
