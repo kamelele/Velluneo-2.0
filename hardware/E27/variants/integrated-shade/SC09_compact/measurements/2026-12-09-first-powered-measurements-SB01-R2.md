@@ -618,3 +618,32 @@ The on-screen automatic frequency **82.78 kHz is not accepted as a switching-fre
 
 **Evidence provenance:** operator confirmation is within the conversation only; no new oscilloscope photo was supplied for this specific 45-V armed condition.
 
+## 29. Load C — manual ripple-period cursor verification (2026-12-14)
+
+**Source:** operator-uploaded Hantek DSO2C10 photograph `6787.jpg`; SC09-SB01-R2 under **load C = single 470 Ω nominal**, measured at the DC-output terminals with previously documented Hantek HT8050 differential probe physical 1/50 attenuation and CH1 50X probe factor (not independently reverified from this photo).
+
+| Setting or measured quantity | On-screen value |
+| --- | ---: |
+| CH1 coupling | **AC** |
+| BW limit | **ON** (screen shows BW) |
+| Vertical scale | **1 V/div** |
+| Horizontal timebase | **5 ms/div** |
+| Sampling / record length | **50.00 kSa/s, 4 kpt** |
+| Acquisition | **STOP** |
+| Cursor AX | **17.5 ms** |
+| Cursor BX | **−11.9 ms** |
+| Displayed BX−AX | **−29.4 ms** (absolute span **29.4 ms**) |
+| Displayed 1/dX | **34.014 Hz** |
+| Number of periods between selected waveform peaks | **3 full periods** |
+| Derived individual period, from the cursors | **9.8 ms** (29.4/3) |
+| Derived fundamental frequency, from cursors | **102.04 Hz** (3/0.0294 s) |
+| Independently auto-displayed frequency on this waveform | **100.20 Hz** |
+| Auto-displayed peak-to-peak AC voltage | **3.2 Vpp** |
+
+**Interpretation:** the scope's displayed **34.014 Hz** is **1/(29.4 ms)** across **three** ripple periods, not the physical ripple fundamental. Multiplying by the number of cycles gives **102.04 Hz**, close to the auto frequency **100.20 Hz** and the **100 Hz** mains-double-frequency expectation. Manual cursor placement at imperfect peaks and finite scale can reasonably account for the difference; this is not a traceable frequency tolerance measurement. The newer **3.2 Vpp** is an additional sampled AC ripple amplitude under the listed 1 V/div, 5 ms/div and BW ON settings; it does not erase the earlier C AC capture of 3.5 Vpp at 500 mV/div.
+
+The corrected manual-period evidence supersedes interpreting automatic ~110 Hz from the earlier C ripple capture as evidence of a true fundamental frequency shift. Existing load A captures near 100 Hz are consistent. The B automatic frequency from its earlier noisy acquisition still has no independent manual-cursor verification.
+
+**Status:** load C ~100 Hz ripple periodicity is verified to first-prototype bench-test level. Still pending: thermography, actual LED panel, comprehensive no-load and safety/EMC assessment. All recorded electrical findings remain preliminary.
+**Evidence provenance:** photo `6787.jpg` exists in the conversation but is not uploaded as a binary file to GitHub.
+
