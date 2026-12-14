@@ -167,3 +167,24 @@ The product sheet states a nominal **1–3680 W power range and ±1% power accur
 **Next evidence needed:** record input AC voltage, current RMS, power factor and real power using the meter's `MODEL` key, together with a **simultaneous** output reading for confirmed load A; then repeat for B and C as appropriate. All input wiring and the non-isolated output remain under the already documented laboratory test setup restrictions.
 
 **Media provenance:** `6746.jpg` is a conversation attachment, **not committed to GitHub**.
+
+## 10. Input readings immediately after switch-on, cold load A (2026-12-14)
+
+**Operator's test condition:** load **A** (470 Ω in parallel with 4.7 kΩ, nominal 427.2727 Ω), readings collected **immediately after energizing while the resistor load was still cold**. These are sequential screen photographs from a **UNI-T UT230B-EU**, not time-synchronized instrument exports and **not** an inrush-current capture. Ambient, exact elapsed time and simultaneous output voltage are unrecorded.
+
+| Parameter | Screen value | Evidence |
+| --- | ---: | --- |
+| Input real power P | **8.8 W** | `6750.jpg` |
+| Input power factor PF | **0.89** | `6749.jpg` |
+| Input RMS voltage U | **239.0 V AC** | `6748.jpg` |
+| Input RMS current I | **0.041 A** (41 mA) | `6747.jpg` |
+| Apparent power S = U × I | **9.799 VA** | Calculated from displayed U and I |
+| Cross-check real power = U × I × PF | **8.721 W** | Calculated from displayed U, I and PF |
+
+The independently displayed active-power reading (**8.8 W**) and the rounded product (**8.72 W**) differ by about **0.08 W (~0.9%)**, consistent with screen rounding and/or sequential measurement variation. No claim is made about formally verified wattmeter precision. Input voltage **239.0 V AC** falls inside the project's nominal 207–253 V AC design analysis window, but this single observation does not qualify the entire range.
+
+A previous warm-up observation for the **same load A** was **8.6 W**, later **8.5 W**, reported by the operator and separately logged in Section 9. These are **different time-condition observations**, not synchronous data. Difference from immediate 8.8 W to later 8.5 W is **0.3 W (~3.4%)**. Heating, line changes, wattmeter display rounding and measurement conditions are unresolved possible contributors; do not identify a proven causal mechanism.
+
+**Illustrative only:** previous output A measurement showed **56.31 V total RMS**, implying **7.421 W** at *nominal* 427.2727 Ω, so an unmatched output/input ratio at 8.8 W would be **84.3%**. This is **not a measured cold-start or steady-state efficiency**, because output voltage was not measured concurrently with the cold input values. Follow up with near-simultaneous measurements after defined stabilization, and separately record resistor and board temperatures if a thermal run is conducted.
+
+**Media provenance:** `6750.jpg`, `6749.jpg`, `6748.jpg`, `6747.jpg` were provided in this project conversation; image files are **not committed to GitHub**.
