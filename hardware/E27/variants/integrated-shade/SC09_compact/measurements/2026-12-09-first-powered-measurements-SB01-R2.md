@@ -534,3 +534,26 @@ Two **horizontal amplitude (Y-axis) cursors** have been placed and the scope rea
 
 **Provenance:** `6783.jpg` exists as a conversation attachment, not uploaded as a binary file to GitHub.
 
+## 25. Load C — fast-output trace with 20 MHz bandwidth limit (2026-12-14)
+
+**Source:** operator-supplied Hantek DSO2C10 photograph `6784.jpg`, under load C (single nominal 470 Ω / 20 W) using the existing high-voltage differential probe measurement path. Channel display explicitly shows **AC**, **BW** (bandwidth limit ON), **500 mV/div** and **10 µs/div**. The previously documented HT8050 physical 1/50 attenuation and DSO CH1 50X scaling are assumed unchanged; not independently visible together on this photo.
+
+| Scope field | Observed value |
+| --- | ---: |
+| CH1 coupling | **AC** |
+| Channel BW setting | **ON** (20 MHz limit selected by operator) |
+| Horizontal time base | **10 µs/div** |
+| Vertical scale | **500 mV/div** |
+| Sampling / record | **25.00 MSa/s**, 4 kpt |
+| Peak-to-peak fast-window voltage | **700 mVpp (0.70 Vpp)** |
+| Automated frequency indication | **82.78 kHz** |
+| Scope state | **STOP** |
+
+**Comparison to the preceding load C fast-timebase photograph `6783.jpg` (Section 24):** that prior capture, taken with bandwidth limiting intended OFF but not explicit in the on-screen readout, displayed **1.16 Vpp** and an unstable automatic frequency of **384.62 kHz**. The latest capture gives **0.70 Vpp**, an arithmetic difference of **0.46 Vpp** and **39.7% lower displayed peak-to-peak amplitude**. Since the operator reports irregular, intermittently varying spikes and captures are non-simultaneous, **this difference cannot be assigned uniquely to filtering or used to quantify >20 MHz spectral content**.
+
+The on-screen automatic frequency **82.78 kHz is not accepted as a switching-frequency measurement** because the pulse spacing is visibly nonuniform, and the detector may follow arbitrary excursions. Neither amplitude is a statistically characterized worst-case spike value, or a conducted-EMI compliance result.
+
+**Next work without thermal camera or LED panel:** measure the output DC mean/min/max under a longer observation using the differential probe with unchanged resistive load and power-meter readout; ideally note both start and end readings under controlled time stamps. An additional controlled, isolated no-load/OVP study would require an independently reviewed test fixture, stop thresholds and emergency isolation, and should not be inferred safe from prior DMM readings. Thermography remains pending.
+
+**Evidence provenance:** `6784.jpg` supplied in conversation; binary photo not committed to GitHub.
+
